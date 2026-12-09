@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DECENT-SPORT | Erasmus+ Sport Small-scale Partnerships</title>
+  <meta name="description" content="DECENT-SPORT: Genç Sporcular ve Spor Bilimleri Öğrencileri İçin Gelecekteki İnsana Yakışır İş ve Kariyer İnşası Modeli — Erasmus+ Sport Small-scale Partnerships" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter (Full Turkish Support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --navy: #0F294A;
+      --navy-dark: #091B33;
+      --navy-light: #1A3D6B;
+      --teal: #0D7A7E;
+      --teal-light: #139A9F;
+      --teal-soft: #E6F4F4;
+      --amber: #D9822B;
+      --amber-soft: #FDF3E7;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --text: #1B2A3D;
+      --text-muted: #52637A;
+      --border: #DCE4EE;
+      --shadow-sm: 0 2px 8px rgba(15, 41, 74, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 41, 74, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 41, 74, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --max-w: 1180px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       2. STICKY NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition);
+    }
+
+    .navbar.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--navy);
+      background: var(--bg);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Language Pill Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.25);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-print:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      color: var(--navy);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--bg);
+      color: var(--teal);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #123D5E 100%);
+      color: #FFFFFF;
+      padding: 72px 0 64px;
+      overflow: hidden;
+    }
+
+    /* Subtle Geometric Pattern Overlay */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 85% 20%, rgba(13, 122, 126, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(217, 130, 43, 0.16) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(13, 122, 126, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #A7F3F5;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 780px;
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      background: var(--amber);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 18px rgba(217, 130, 43, 0.35);
+      transition: all var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: #C37120;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+      backdrop-filter: blur(6px);
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* 5 Key Metadata Stat Cards */
+    .stats-bar {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      background: rgba(13, 122, 126, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       4. COMMON SECTION LAYOUTS & CARDS
+       ========================================================================== */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+      max-width: 760px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. OVERVIEW & EU PRIORITIES
+       ========================================================================== */
+    .gap-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      color: #7D4610;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .target-box {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .target-box h4 {
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .target-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .priority-card {
+      position: relative;
+      padding-top: 24px;
+      border-top: 4px solid var(--teal);
+    }
+
+    .priority-card.amber {
+      border-top-color: var(--amber);
+    }
+
+    .priority-card.navy {
+      border-top-color: var(--navy);
+    }
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .icon-circle.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .icon-circle.navy {
+      background: #E8EEF6;
+      color: var(--navy);
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. THEORETICAL FRAMEWORK
+       ========================================================================== */
+    .framework-section {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pillar-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--navy);
+    }
+
+    .pillar-card.teal-accent::after {
+      background: var(--teal);
+    }
+
+    .pillar-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .pillar-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .pillar-list li svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--teal);
+    }
+
+    .method-strip {
+      margin-top: 28px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .method-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .method-item svg {
+      flex-shrink: 0;
+      color: #FBD38D;
+      margin-top: 2px;
+    }
+
+    .method-item strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .method-item span {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ==========================================================================
+       7. WORK PACKAGES (INTERACTIVE FLOW + TABS + EXPAND ALL)
+       ========================================================================== */
+    .wp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .wp-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .wp-step-btn {
+      position: relative;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wp-step-btn:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .wp-step-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+    }
+
+    .wp-step-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+    }
+
+    .wp-step-btn.active .wp-step-num {
+      color: #7CE8EC;
+    }
+
+    .wp-step-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .wp-step-btn.active .wp-step-title {
+      color: #FFFFFF;
+    }
+
+    .wp-expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: all var(--transition);
+    }
+
+    .wp-expand-btn:hover,
+    .wp-expand-btn.active {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .wp-panels {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .wp-panel {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .wp-panel.active,
+    .wp-panels.show-all .wp-panel {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wp-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wp-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-right: 10px;
+    }
+
+    .wp-lead-tag {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .wp-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+
+    .wp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .wp-list li svg {
+      flex-shrink: 0;
+      margin-top: 4px;
+      color: var(--teal);
+    }
+
+    .deliverables-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    .deliverables-box h4 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .deliverable-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .deliverable-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 6-Session Curriculum Grid in WP3 */
+    .curriculum-wrap {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .curriculum-title {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .session-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      transition: all var(--transition);
+    }
+
+    .session-card:hover {
+      border-color: var(--teal);
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .session-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .session-card h5 {
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .session-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       8. CONSORTIUM & 60.000 € BUDGET VISUALIZATION
+       ========================================================================== */
+    .budget-visual-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .donut-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stacked-bar-wrap h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .stacked-bar-wrap p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .budget-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .role-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--navy);
+    }
+
+    .role-card.teal {
+      border-top-color: var(--teal);
+    }
+
+    .role-card.amber {
+      border-top-color: var(--amber);
+    }
+
+    .role-budget {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #E8EEF6;
+      color: var(--navy);
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .role-card.teal .role-budget {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .role-card.amber .role-budget {
+      background: var(--amber-soft);
+      color: #A65A12;
+    }
+
+    /* ==========================================================================
+       9. PARTNER EXPECTATIONS & VALUE PROPOSITION
+       ========================================================================== */
+    .split-col-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .split-col-header.amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .split-col-header.teal {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .check-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .check-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--amber-soft);
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .value-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-card h4 {
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .check-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       10. CALL FOR PARTNERS & CONTACT BANNER
+       ========================================================================== */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #143A61 60%, var(--teal) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .deadline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(217, 130, 43, 0.25);
+      border: 1px solid rgba(251, 211, 141, 0.45);
+      color: #FBD38D;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-card h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A7F3F5;
+      margin-bottom: 12px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: #FFFFFF;
+    }
+
+    .contact-row svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: #FBD38D;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.72);
+      padding: 36px 0;
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--teal-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .stats-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .wp-flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .wp-grid,
+      .cta-banner-inner {
+        grid-template-columns: 1fr;
+      }
+      .curriculum-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 52px 0;
+      }
+      .hero {
+        padding: 52px 0 44px;
+      }
+      .grid-2,
+      .grid-3,
+      .method-strip,
+      .budget-visual-card {
+        grid-template-columns: 1fr;
+      }
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .curriculum-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-banner {
+        padding: 32px 22px;
+      }
+      .btn-print span {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       12. PRINT / PDF CONCEPT NOTE STYLES
+       ========================================================================== */
+    @media print {
+      @page {
+        margin: 14mm;
+        size: A4;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 10.5pt;
+      }
+      .navbar,
+      .hero-actions,
+      .wp-toolbar,
+      .wp-flow,
+      .cta-buttons,
+      .toast,
+      .mobile-drawer {
+        display: none !important;
+      }
+      .hero {
+        background: #0F294A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 28px 0 24px !important;
+      }
+      .stats-bar {
+        grid-template-columns: repeat(5, 1fr) !important;
+        padding: 10px !important;
+      }
+      section {
+        padding: 22px 0 !important;
+        break-inside: avoid;
+      }
+      .card, .pillar-card, .wp-panel, .check-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        margin-bottom: 12px;
+      }
+      .wp-panel {
+        display: block !important;
+        margin-bottom: 16px !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .cta-banner {
+        background: #0F294A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 24px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="DECENT-SPORT Home">
+        <!-- Subtle EU-inspired Minimal Emblem SVG -->
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0F294A"/>
+          <circle cx="20" cy="20" r="12" stroke="#0D7A7E" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M14 25L20 12L26 25" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="11" r="2.2" fill="#D9822B"/>
+        </svg>
+        <span>DECENT-SPORT</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#overview" data-i18n="nav_overview">Genel Bakış</a>
+        <a href="#framework" data-i18n="nav_framework">Kuramsal Çerçeve</a>
+        <a href="#work-packages" data-i18n="nav_wp">İş Paketleri</a>
+        <a href="#consortium" data-i18n="nav_consortium">Konsorsiyum & Bütçe</a>
+        <a href="#partner-call" data-i18n="nav_call">Ortaklık Çağrısı</a>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Instant TR | EN Pill Switch -->
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" id="btn-lang-tr" onclick="setLanguage('tr')">TR</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <!-- Print / PDF Button -->
+        <button type="button" class="btn-print" onclick="window.print()" title="Print / Save as PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span data-i18n="btn_print">Yazdır / PDF</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#overview" onclick="closeMobileMenu()" data-i18n="nav_overview">Genel Bakış</a>
+      <a href="#framework" onclick="closeMobileMenu()" data-i18n="nav_framework">Kuramsal Çerçeve</a>
+      <a href="#work-packages" onclick="closeMobileMenu()" data-i18n="nav_wp">İş Paketleri</a>
+      <a href="#consortium" onclick="closeMobileMenu()" data-i18n="nav_consortium">Konsorsiyum & Bütçe</a>
+      <a href="#partner-call" onclick="closeMobileMenu()" data-i18n="nav_call">Ortaklık Çağrısı</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+          <span data-i18n="hero_eyebrow">Erasmus+ Sport • Small-scale Partnerships (Merkezi / Centralised)</span>
+        </div>
+
+        <h1>DECENT-SPORT</h1>
+
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          Genç Sporcular ve Spor Bilimleri Öğrencileri İçin Gelecekteki İnsana Yakışır İş ve Kariyer İnşası Modeli
+        </p>
+
+        <div class="hero-actions">
+          <a href="#partner-call" class="btn-primary">
+            <span data-i18n="hero_cta_partner">Ortaklık Çağrısını İncele</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#work-packages" class="btn-secondary">
+            <span data-i18n="hero_cta_wp">İş Paketlerini Gör</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5 Key Metadata Stat Cards -->
+      <div class="stats-bar">
+        <div class="stat-card">
+          <span class="stat-value">60.000 €</span>
+          <span class="stat-label" data-i18n="stat_grant">Götürü Hibe</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" data-i18n="stat_duration_val">12–18 Ay</span>
+          <span class="stat-label" data-i18n="stat_duration">Proje Süresi</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" data-i18n="stat_countries_val">3 Ülke</span>
+          <span class="stat-label" data-i18n="stat_countries">Konsorsiyum</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" data-i18n="stat_age_val">18–26 Yaş</span>
+          <span class="stat-label" data-i18n="stat_age">Birincil Hedef Kitle</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">4 WP</span>
+          <span class="stat-label" data-i18n="stat_wp">İş Paketi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 1: OVERVIEW, TARGET GROUPS & EU POLICY ALIGNMENT
+       ======================================================================== -->
+  <section id="overview">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="ov_tag">Genel Bakış & Öncelikler</span>
+        <h2 class="section-title" data-i18n="ov_title">Sorun, Özgünlük ve AB Politika Uyumu</h2>
+        <p class="section-desc" data-i18n="ov_desc">
+          DECENT-SPORT, Avrupa spor sektöründeki güvencesiz istihdam ve kariyer geçişi kırılganlıklarına kanıta dayalı kariyer psikolojik danışmanlığı perspektifiyle yanıt verir.
+        </p>
+      </div>
+
+      <div class="grid-2 reveal" style="margin-bottom: 24px;">
+        <!-- Problem & Originality Card -->
+        <div class="card">
+          <div class="icon-circle navy">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h3 data-i18n="ov_prob_title">Problem Tanımı ve Özgün Değer</h3>
+          <p data-i18n="ov_prob_text">
+            Avrupa spor sektörü; güvencesiz çalışma (precarious work), sezonluk ve kayıt dışı sözleşmeler, kısa aktif sporculuk ömrü ve atletik kimlik ipoteklenmesi (athletic identity foreclosure) gibi yapısal risklerle karşı karşıyadır. Yalnızca CV hazırlama veya staj eşleştirmeye odaklanan klasik ikili kariyer projelerinden farklı olarak DECENT-SPORT, kanıta dayalı kariyer psikolojik danışmanlığı kuramlarını ve ölçülebilir psikometrik araçları doğrudan spor ekosistemine taşır.
+          </p>
+          <div class="gap-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+            <span data-i18n="ov_gap_note">Kanıtlanmış Boşluk: 2021–2025 Erasmus+ Sport ortaklık projelerinde "insana yakışır iş" veya "kariyer inşası" odaklı 0 proje fonlanmıştır.</span>
+          </div>
+        </div>
+
+        <!-- Target Groups Card -->
+        <div class="card">
+          <div class="icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3 data-i18n="ov_target_title">Hedef Kitleler</h3>
+          <div class="target-box">
+            <h4>
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block;"></span>
+              <span data-i18n="ov_target_primary_lbl">Birincil Hedef Kitle</span>
+            </h4>
+            <p data-i18n="ov_target_primary_txt">
+              18–26 yaş arası üniversiteli sporcular, Spor Bilimleri / BESYO öğrencileri ve kariyerinin başındaki genç antrenörler.
+            </p>
+          </div>
+          <div class="target-box">
+            <h4>
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block;"></span>
+              <span data-i18n="ov_target_secondary_lbl">İkincil Hedef Kitle</span>
+            </h4>
+            <p data-i18n="ov_target_secondary_txt">
+              Üniversite kariyer merkezleri, antrenörler, taban (grassroots) spor kulübü yöneticileri ve spor federasyonları.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 EU Priority Alignment Cards -->
+      <div class="grid-3 reveal">
+        <div class="card priority-card">
+          <div class="icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <h3 data-i18n="eu_p1_title">Erasmus+ Spor Önceliği</h3>
+          <p data-i18n="eu_p1_text">
+            Sporda ve spor yoluyla eğitimi teşvik etmek; özellikle beceri geliştirme ve genç sporcuların ikili kariyer (dual career) geçişlerini desteklemek.
+          </p>
+        </div>
+
+        <div class="card priority-card amber">
+          <div class="icon-circle amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3 data-i18n="eu_p2_title">Yatay Öncelik: Sosyal İçerme</h3>
+          <p data-i18n="eu_p2_text">
+            Spor sektöründe kayıt dışı, sezonluk veya güvencesiz çalışma riski yüksek gençler ile kadın sporcular için fırsat eşitliğini güçlendirmek.
+          </p>
+        </div>
+
+        <div class="card priority-card navy">
+          <div class="icon-circle navy">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <h3 data-i18n="eu_p3_title">AB & BM Politika Sinerjisi</h3>
+          <p data-i18n="eu_p3_text">
+            Avrupa Sosyal Haklar Sütunu (European Pillar of Social Rights) ve BM Sürdürülebilir Kalkınma Amaçları (SDG 8: İnsana Yakışır İş ve Ekonomik Büyüme) ile tam uyum.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 2: THEORETICAL & SCIENTIFIC FRAMEWORK
+       ======================================================================== -->
+  <section class="framework-section" id="framework">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="fw_tag">Bilimsel Temel</span>
+        <h2 class="section-title" data-i18n="fw_title">Kuramsal ve Bilimsel Çerçeve</h2>
+        <p class="section-desc" data-i18n="fw_desc">
+          Proje, uluslararası kariyer psikolojisi literatürünün iki çağdaş ve ampirik olarak doğrulanmış kuramını spor alanına entegre eder.
+        </p>
+      </div>
+
+      <div class="grid-2 reveal">
+        <!-- Pillar 1: PWT -->
+        <div class="pillar-card">
+          <div class="pillar-meta" data-i18n="fw_p1_meta">Kuramsal Sütun 1 • Duffy, Blustein vd.</div>
+          <h3 data-i18n="fw_p1_title">Çalışma Psikolojisi Kuramı (Psychology of Working Theory)</h3>
+          <p data-i18n="fw_p1_desc">
+            Spor emek piyasasındaki ekonomik ve yapısal kısıtları merkeze alarak gençlerin sürdürülebilir ve adil çalışma koşullarına erişim algısını inceler.
+          </p>
+          <ul class="pillar-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="fw_p1_b1"><strong>Gelecekteki İnsana Yakışır İş Algısı:</strong> Güvenli koşullar, adil gelir, sosyal güvence ve değer uyumu.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="fw_p1_b2"><strong>Çalışma İradesi (Work Volition):</strong> Ekonomik ve sektörel engellere rağmen kariyer seçimi yapabilme kapasitesi.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="fw_p1_b3"><strong>Yapısal Kısıtlarla Başa Çıkma:</strong> Spor sektöründeki güvencesiz ve sezonluk sözleşmelere karşı hak ve kariyer okuryazarlığı.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pillar 2: CCT -->
+        <div class="pillar-card teal-accent">
+          <div class="pillar-meta" data-i18n="fw_p2_meta">Kuramsal Sütun 2 • Mark Savickas</div>
+          <h3 data-i18n="fw_p2_title">Kariyer İnşası Kuramı (Career Construction Theory)</h3>
+          <p data-i18n="fw_p2_desc">
+            Genç sporcuların aktif spordan iş yaşamına veya çok yönlü spor kariyerlerine geçişte psikolojik uyum kaynaklarını güçlendirir.
+          </p>
+          <ul class="pillar-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="fw_p2_b1"><strong>Kariyer Uyumluluğu (4C):</strong> İlgi (Concern), Kontrol (Control), Merak (Curiosity) ve Güven (Confidence) boyutlarının geliştirilmesi.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="fw_p2_b2"><strong>Atletik Kimlik İpoteklenmesini Kırma:</strong> Kendini yalnızca "sporcu" olarak tanımlamanın yarattığı geçiş krizlerini önleme.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="fw_p2_b3"><strong>Aktarılabilir Spor Becerileri:</strong> Disiplin, takım liderliği ve stres yönetiminin sürdürülebilir mesleki becerilere dönüştürülmesi.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Methodology Highlight Strip -->
+      <div class="method-strip reveal">
+        <div class="method-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path>
+          </svg>
+          <div>
+            <strong data-i18n="fw_m1_title">Ön-Test / Son-Test Pilot Desen</strong>
+            <span data-i18n="fw_m1_desc">3 ülkede nicel etki değerlendirmesi ile kanıta dayalı müdahale doğrulaması.</span>
+          </div>
+        </div>
+        <div class="method-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <div>
+            <strong data-i18n="fw_m2_title">Açık Erişim Dijital Öz-Değerlendirme</strong>
+            <span data-i18n="fw_m2_desc">Anlık kariyer uyumluluğu ve insana yakışır iş profili sunan çok dilli web aracı.</span>
+          </div>
+        </div>
+        <div class="method-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <div>
+            <strong data-i18n="fw_m3_title">Ülkeler Arası Karşılaştırmalı Veri</strong>
+            <span data-i18n="fw_m3_desc">Avrupa düzeyinde politika özeti ve ortak SSCI/Scopus akademik yayın potansiyeli.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 3: WORK PACKAGES (WP1 - WP4)
+       ======================================================================== -->
+  <section id="work-packages">
+    <div class="container">
+      <div class="wp-toolbar reveal">
+        <div class="section-header" style="margin-bottom: 0;">
+          <span class="section-tag" data-i18n="wp_tag">Uygulama Mimarisi</span>
+          <h2 class="section-title" data-i18n="wp_title">İş Paketleri (WP1–WP4)</h2>
+          <p class="section-desc" data-i18n="wp_desc">
+            Götürü (lump sum) hibe yapısına uygun, net çıktılara ve ölçülebilir göstergelere bağlı 4 iş paketi.
+          </p>
+        </div>
+
+        <button type="button" class="wp-expand-btn" id="btnExpandAllWP" onclick="toggleExpandAllWP()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span data-i18n="wp_expand_all">Tümünü Göster</span>
+        </button>
+      </div>
+
+      <!-- 4-Step Interactive Horizontal Flow -->
+      <div class="wp-flow reveal" style="margin-bottom: 20px;">
+        <button type="button" class="wp-step-btn active" data-wp="1" onclick="selectWP(1)">
+          <span class="wp-step-num">WP1</span>
+          <span class="wp-step-title" data-i18n="wp1_short">Yönetim & Kalite</span>
+        </button>
+        <button type="button" class="wp-step-btn" data-wp="2" onclick="selectWP(2)">
+          <span class="wp-step-num">WP2</span>
+          <span class="wp-step-title" data-i18n="wp2_short">İhtiyaç Analizi & Ölçme</span>
+        </button>
+        <button type="button" class="wp-step-btn" data-wp="3" onclick="selectWP(3)">
+          <span class="wp-step-num">WP3</span>
+          <span class="wp-step-title" data-i18n="wp3_short">Kariyer İnşası Programı</span>
+        </button>
+        <button type="button" class="wp-step-btn" data-wp="4" onclick="selectWP(4)">
+          <span class="wp-step-num">WP4</span>
+          <span class="wp-step-title" data-i18n="wp4_short">Pilot, Etki & Yaygınlaştırma</span>
+        </button>
+      </div>
+
+      <!-- WP Detail Panels -->
+      <div class="wp-panels" id="wpPanels">
+        <!-- WP1 -->
+        <div class="wp-panel active" id="wp-panel-1">
+          <div class="wp-panel-head">
+            <h3>
+              <span class="wp-badge">WP1</span>
+              <span data-i18n="wp1_title">Proje Yönetimi, Kalite Güvencesi ve Koordinasyon</span>
+            </h3>
+            <span class="wp-lead-tag" data-i18n="wp_lead_coord">Lider: Koordinatör (TR – Üniversite)</span>
+          </div>
+          <div class="wp-grid">
+            <ul class="wp-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp1_a1">Proje yönetim el kitabı, risk yönetimi ve kalite güvencesi rubriklerinin oluşturulması.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp1_a2">Aylık düzenli çevrimiçi koordinasyon toplantıları ve ortaklık içi iletişim takibi.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp1_a3">2 yüz yüze ulusötesi toplantı: Başlangıç Toplantısı (Türkiye) ve Kapanış/Değerlendirme Toplantısı (Ortak Ülke).</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp1_a4">Götürü (lump sum) hibe kurallarına uygun kanıt belgelerinin derlenmesi ve nihai raporlama.</span>
+              </li>
+            </ul>
+            <div class="deliverables-box">
+              <h4 data-i18n="wp_deliv_heading">Temel Çıktılar (Deliverables)</h4>
+              <div class="deliverable-item">• <span data-i18n="wp1_d1">Proje Yönetim ve Kalite Güvencesi El Kitabı</span></div>
+              <div class="deliverable-item">• <span data-i18n="wp1_d2">2 Ulusötesi Toplantı Raporu ve Katılım Kanıtları</span></div>
+              <div class="deliverable-item">• <span data-i18n="wp1_d3">İç Değerlendirme ve Nihai EACEA Raporu</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WP2 -->
+        <div class="wp-panel" id="wp-panel-2">
+          <div class="wp-panel-head">
+            <h3>
+              <span class="wp-badge">WP2</span>
+              <span data-i18n="wp2_title">İhtiyaç Analizi ve Ölçme Çerçevesi</span>
+            </h3>
+            <span class="wp-lead-tag" data-i18n="wp_lead_coord_p1">Lider: Koordinatör + Tüm Ortaklar</span>
+          </div>
+          <div class="wp-grid">
+            <ul class="wp-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp2_a1">Çok dilli nicel tarama: Gelecekteki İnsana Yakışır İş, Çalışma İradesi, Kariyer Uyumluluğu ve Atletik Kimlik ölçekleri (ülke başına 50–80 katılımcı).</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp2_a2">Her ortak ülkede 5–6 antrenör ve spor kulübü yöneticisiyle odak grup görüşmeleri.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp2_a3">Genç sporculara anlık profil geri bildirimi sunan hafif, çok dilli web tabanlı öz-değerlendirme aracının geliştirilmesi.</span>
+              </li>
+            </ul>
+            <div class="deliverables-box">
+              <h4 data-i18n="wp_deliv_heading">Temel Çıktılar (Deliverables)</h4>
+              <div class="deliverable-item">• <span data-i18n="wp2_d1">Karşılaştırmalı Avrupa İhtiyaç Analizi Raporu</span></div>
+              <div class="deliverable-item">• <span data-i18n="wp2_d2">DECENT-SPORT Çok Dilli Dijital Öz-Değerlendirme Web Aracı</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WP3 -->
+        <div class="wp-panel" id="wp-panel-3">
+          <div class="wp-panel-head">
+            <h3>
+              <span class="wp-badge">WP3</span>
+              <span data-i18n="wp3_title">DECENT-SPORT Kariyer İnşası Müdahale Programı</span>
+            </h3>
+            <span class="wp-lead-tag" data-i18n="wp_lead_coord_all">Lider: Koordinatör + Ortak Yerelleştirme</span>
+          </div>
+          <div class="wp-grid">
+            <ul class="wp-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp3_a1">Yapılandırılmış 6 oturumluk Kariyer İnşası Grup Müdahale ve Mentorluk El Kitabının yazımı.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp3_a2">Üniversite kariyer danışmanları ve antrenörler için kısa Uygulayıcı Rehberi geliştirilmesi.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp3_a3">Her ortak ülkeden 1–2 yerel vaka örneği / iyi uygulama eklenmesi ve tüm materyallerin ortak dillere çevrilmesi.</span>
+              </li>
+            </ul>
+            <div class="deliverables-box">
+              <h4 data-i18n="wp_deliv_heading">Temel Çıktılar (Deliverables)</h4>
+              <div class="deliverable-item">• <span data-i18n="wp3_d1">6 Oturumluk Kariyer İnşası ve Mentorluk El Kitabı (TR, EN + Ortak Diller)</span></div>
+              <div class="deliverable-item">• <span data-i18n="wp3_d2">Antrenörler ve Kariyer Danışmanları İçin Uygulayıcı Rehberi</span></div>
+            </div>
+          </div>
+
+          <!-- 6-Session Curriculum Preview Grid -->
+          <div class="curriculum-wrap">
+            <h4 class="curriculum-title" data-i18n="curr_heading">6 Oturumluk Müdahale Müfredatı Önizlemesi</h4>
+            <div class="curriculum-grid">
+              <div class="session-card">
+                <div class="session-num" data-i18n="sess_1_num">Oturum 01</div>
+                <h5 data-i18n="sess_1_title">Atletik Kimliği Genişletme</h5>
+                <p data-i18n="sess_1_desc">Sporcu kimliğinin ötesinde çok yönlü benlik keşfi ve kimlik ipoteklenmesini kırma.</p>
+              </div>
+              <div class="session-card">
+                <div class="session-num" data-i18n="sess_2_num">Oturum 02</div>
+                <h5 data-i18n="sess_2_title">Aktarılabilir Spor Becerilerini Keşfetme</h5>
+                <p data-i18n="sess_2_desc">Sahada kazanılan liderlik, dayanıklılık ve takım becerilerinin iş yaşamına haritalanması.</p>
+              </div>
+              <div class="session-card">
+                <div class="session-num" data-i18n="sess_3_num">Oturum 03</div>
+                <h5 data-i18n="sess_3_title">Spor Sektöründe İnsana Yakışır İş ve Haklar</h5>
+                <p data-i18n="sess_3_desc">Güvencesiz çalışma riskleri, adil sözleşme okuryazarlığı ve SDG 8 perspektifi.</p>
+              </div>
+              <div class="session-card">
+                <div class="session-num" data-i18n="sess_4_num">Oturum 04</div>
+                <h5 data-i18n="sess_4_title">Çalışma İradesi ve Engellerle Başa Çıkma</h5>
+                <p data-i18n="sess_4_desc">Ekonomik ve yapısal engellere karşı öz-yeterlik, destek ağları ve stratejik karar alma.</p>
+              </div>
+              <div class="session-card">
+                <div class="session-num" data-i18n="sess_5_num">Oturum 05</div>
+                <h5 data-i18n="sess_5_title">Kariyer Uyumluluğu – 4C</h5>
+                <p data-i18n="sess_5_desc">İlgi, Kontrol, Merak ve Güven kaynaklarını aktif kariyer geçişi senaryolarıyla güçlendirme.</p>
+              </div>
+              <div class="session-card">
+                <div class="session-num" data-i18n="sess_6_num">Oturum 06</div>
+                <h5 data-i18n="sess_6_title">Hibrit/Dijital Spor Kariyer Yolları ve Eylem Planı</h5>
+                <p data-i18n="sess_6_desc">Yeni nesil spor/dijital kariyer fırsatları ve kişiselleştirilmiş 12 aylık kariyer eylem planı.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WP4 -->
+        <div class="wp-panel" id="wp-panel-4">
+          <div class="wp-panel-head">
+            <h3>
+              <span class="wp-badge">WP4</span>
+              <span data-i18n="wp4_title">Pilot Uygulama, Etki Değerlendirme ve Yaygınlaştırma</span>
+            </h3>
+            <span class="wp-lead-tag" data-i18n="wp_lead_all">Lider: Tüm Ortaklar (Eş Zamanlı Pilot)</span>
+          </div>
+          <div class="wp-grid">
+            <ul class="wp-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp4_a1">Her ortak ülkede 15–20 genç sporcu veya spor bilimleri öğrencisiyle 6 oturumluk pilot grup uygulaması (ön-test / son-test).</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp4_a2">Ortak SSCI/Scopus akademik yayına temel oluşturacak ampirik Pilot Etki Değerlendirme Raporu.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span data-i18n="wp4_a3">Her ülkede en az 25–30 paydaşın katıldığı yerel yaygınlaştırma çalıştayları ve dijital kampanyalar.</span>
+              </li>
+            </ul>
+            <div class="deliverables-box">
+              <h4 data-i18n="wp_deliv_heading">Temel Çıktılar (Deliverables)</h4>
+              <div class="deliverable-item">• <span data-i18n="wp4_d1">3 Ülkeli Pilot Etki Değerlendirme Raporu</span></div>
+              <div class="deliverable-item">• <span data-i18n="wp4_d2">Sporda İnsana Yakışır İstihdam ve İkili Kariyer Politika Özeti</span></div>
+              <div class="deliverable-item">• <span data-i18n="wp4_d3">3 Yerel Yaygınlaştırma Çalıştayı (75–90+ toplam katılımcı)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 4: CONSORTIUM STRUCTURE & 60.000 € BUDGET ALLOCATION
+       ======================================================================== -->
+  <section id="consortium" style="background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="con_tag">Ortaklık & Finansman</span>
+        <h2 class="section-title" data-i18n="con_title">Konsorsiyum Yapısı ve 60.000 € Bütçe Dağılımı</h2>
+        <p class="section-desc" data-i18n="con_desc">
+          Akademik derinlik ile saha gerçekliğini dengeleyen 3 ülkeli, sade ve yüksek etkili Small-scale konsorsiyum modeli.
+        </p>
+      </div>
+
+      <!-- SVG Donut + Stacked Bar Budget Visualization -->
+      <div class="budget-visual-card reveal">
+        <div class="donut-wrap">
+          <svg width="180" height="180" viewBox="0 0 180 180" aria-label="60.000 EUR Budget Distribution Chart">
+            <!-- Background track -->
+            <circle cx="90" cy="90" r="70" fill="none" stroke="#E2E8F0" stroke-width="22"></circle>
+            <!-- Coordinator: 42% (Circumference ~439.8 -> 184.7) -->
+            <circle cx="90" cy="90" r="70" fill="none" stroke="#0F294A" stroke-width="22"
+                    stroke-dasharray="184.7 439.8" stroke-dashoffset="0" transform="rotate(-90 90 90)"></circle>
+            <!-- Partner 1: 29% (127.5) -->
+            <circle cx="90" cy="90" r="70" fill="none" stroke="#0D7A7E" stroke-width="22"
+                    stroke-dasharray="127.5 439.8" stroke-dashoffset="-184.7" transform="rotate(-90 90 90)"></circle>
+            <!-- Partner 2: 29% (127.5) -->
+            <circle cx="90" cy="90" r="70" fill="none" stroke="#D9822B" stroke-width="22"
+                    stroke-dasharray="127.5 439.8" stroke-dashoffset="-312.2" transform="rotate(-90 90 90)"></circle>
+            <text x="90" y="85" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#0F294A">60.000 €</text>
+            <text x="90" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#52637A" data-i18n="svg_lump_sum">Götürü Hibe</text>
+          </svg>
+        </div>
+
+        <div class="stacked-bar-wrap">
+          <h3 data-i18n="budget_vis_title">Götürü (Lump Sum) Hibe Paylaşım Önerisi</h3>
+          <p data-i18n="budget_vis_desc">
+            Koordinatör teknik, istatistiksel ve dijital geliştirme yükünü üstlenirken; ortaklar yerel veri toplama, yerelleştirme, pilot uygulama ve yaygınlaştırma için dengeli bütçe payı alır.
+          </p>
+
+          <!-- Horizontal Stacked SVG Bar -->
+          <svg width="100%" height="34" viewBox="0 0 600 34" preserveAspectRatio="none" style="border-radius: 8px; overflow: hidden;">
+            <rect x="0" y="0" width="252" height="34" fill="#0F294A"></rect>
+            <rect x="252" y="0" width="174" height="34" fill="#0D7A7E"></rect>
+            <rect x="426" y="0" width="174" height="34" fill="#D9822B"></rect>
+            <text x="126" y="22" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Inter, sans-serif">~42%</text>
+            <text x="339" y="22" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Inter, sans-serif">~29%</text>
+            <text x="513" y="22" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Inter, sans-serif">~29%</text>
+          </svg>
+
+          <div class="budget-legend">
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#0F294A;"></span>
+              <span data-i18n="leg_coord">Koordinatör (TR): 24.000–26.000 €</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#0D7A7E;"></span>
+              <span data-i18n="leg_p1">Ortak 1 (AB Üniversite): 17.000–18.000 €</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#D9822B;"></span>
+              <span data-i18n="leg_p2">Ortak 2 (AB Spor Kulübü/STK): 17.000–18.000 €</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Role Cards -->
+      <div class="grid-3 reveal">
+        <div class="card role-card">
+          <div>
+            <span class="role-budget">24.000–26.000 € (~42%)</span>
+            <h3 data-i18n="role_c_title">Koordinatör (TR – Üniversite)</h3>
+            <p data-i18n="role_c_desc">
+              Proje yönetimi, bilimsel metodoloji, anket tasarımı ve istatistiksel analiz, 6 oturumluk el kitabının ana yazımı, dijital öz-değerlendirme aracının geliştirilmesi ve nihai raporlama.
+            </p>
+          </div>
+        </div>
+
+        <div class="card role-card teal">
+          <div>
+            <span class="role-budget">17.000–18.000 € (~29%)</span>
+            <h3 data-i18n="role_p1_title">Ortak 1 (AB – Üniversite / Enstitü)</h3>
+            <p data-i18n="role_p1_desc">
+              Akademik kalite kontrolü, ulusal anket ve odak grup uygulaması, üniversiteli sporcular ve spor bilimleri öğrencileriyle pilot uygulama, karşılaştırmalı rapor ve politika özetine katkı.
+            </p>
+          </div>
+        </div>
+
+        <div class="card role-card amber">
+          <div>
+            <span class="role-budget">17.000–18.000 € (~29%)</span>
+            <h3 data-i18n="role_p2_title">Ortak 2 (AB – Spor Kulübü / STK)</h3>
+            <p data-i18n="role_p2_desc">
+              Taban sporları uygulanabilirlik kontrolü, 18–26 yaş kulüp sporcularına doğrudan erişim, yerel vaka örnekleri, pilot uygulamanın yürütülmesi ve yerel yaygınlaştırma çalıştayı.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 5: PARTNER EXPECTATIONS & VALUE PROPOSITION
+       ======================================================================== -->
+  <section id="expectations">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="exp_tag">Şeffaf İş Bölümü</span>
+        <h2 class="section-title" data-i18n="exp_title">Ortaklardan Beklentilerimiz ve Sunduğumuz Değer</h2>
+        <p class="section-desc" data-i18n="exp_desc">
+          Potansiyel ortakların karar verme sürecini kolaylaştıran net görev tanımları ve somut kurumsal kazanımlar.
+        </p>
+      </div>
+
+      <div class="grid-2 reveal">
+        <!-- Left Column: Partner Expectations -->
+        <div>
+          <div class="split-col-header amber">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span data-i18n="exp_left_title">Ortaklardan Beklentilerimiz</span>
+          </div>
+
+          <div class="stack-list">
+            <div class="check-card">
+              <div class="check-icon">1</div>
+              <div>
+                <h4 data-i18n="exp_1_t">Hazırlık (Başvuru Öncesi)</h4>
+                <p data-i18n="exp_1_d">9 haneli PIC numarası, güncel PIF formu, 1–2 paragraflık yerel ihtiyaç notu ile görev ve bütçe payı onayı.</p>
+              </div>
+            </div>
+
+            <div class="check-card">
+              <div class="check-icon">2</div>
+              <div>
+                <h4 data-i18n="exp_2_t">Veri Toplama (WP2)</h4>
+                <p data-i18n="exp_2_d">Kısa anketin yerel dile uyarlanması, 50–80 genç sporcu/öğrenciden veri toplanması ve 5–6 antrenör/yönetici ile 1 odak grup görüşmesi (kısa İngilizce özet).</p>
+              </div>
+            </div>
+
+            <div class="check-card">
+              <div class="check-icon">3</div>
+              <div>
+                <h4 data-i18n="exp_3_t">İçerik ve Yerelleştirme (WP3)</h4>
+                <p data-i18n="exp_3_d">El kitabına 1–2 yerel vaka örneği/iyi uygulama eklenmesi; 6 oturumluk el kitabı ve web öz-değerlendirme aracının yerel dile çevrilmesi.</p>
+              </div>
+            </div>
+
+            <div class="check-card">
+              <div class="check-icon">4</div>
+              <div>
+                <h4 data-i18n="exp_4_t">Pilot ve Yaygınlaştırma (WP4)</h4>
+                <p data-i18n="exp_4_d">15–20 gençle 6 oturumluk pilot uygulama (ön/son-test), 25–30 katılımcılı 1 yerel yaygınlaştırma etkinliği ve web/sosyal medya duyuruları.</p>
+              </div>
+            </div>
+
+            <div class="check-card">
+              <div class="check-icon">5</div>
+              <div>
+                <h4 data-i18n="exp_5_t">Yönetim ve Kanıt Belgeleri</h4>
+                <p data-i18n="exp_5_d">Aylık çevrimiçi toplantılara ve 2 yüz yüze ulusötesi toplantıya (1–2 temsilci) katılım; imzalı katılım listeleri, fotoğraf ve kısa faaliyet raporlarının zamanında teslimi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Value Proposition -->
+        <div>
+          <div class="split-col-header teal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span data-i18n="exp_right_title">Ortaklara Sunduğumuz Değer</span>
+          </div>
+
+          <div class="stack-list">
+            <div class="check-card">
+              <div class="value-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 data-i18n="val_1_t">Düşük Teknik ve Akademik Yük</h4>
+                <p data-i18n="val_1_d">Psikometrik ölçme araçları, istatistiksel veri analizi ve web tabanlı öz-değerlendirme portalı tamamen Koordinatör tarafından geliştirilir.</p>
+              </div>
+            </div>
+
+            <div class="check-card">
+              <div class="value-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 data-i18n="val_2_t">Hazır Çok Dilli Kariyer Paketi</h4>
+                <p data-i18n="val_2_d">Her ortak kurum, proje sonunda kendi dilinde ücretsiz ve kalıcı olarak kullanabileceği kanıta dayalı bir Sporcu Kariyer Rehberliği Paketi kazanır.</p>
+              </div>
+            </div>
+
+            <div class="check-card">
+              <div class="value-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="7"></circle>
+                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h4 data-i18n="val_3_t">Ortak Uluslararası Yayın (SSCI/Scopus)</h4>
+                <p data-i18n="val_3_d">Akademik ortaklar için 3 ülkeli karşılaştırmalı ampirik veri setinden ortak uluslararası makale üretme ve yüksek görünürlük fırsatı.</p>
+              </div>
+            </div>
+
+            <div class="check-card">
+              <div class="value-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h4 data-i18n="val_4_t">Sadeleştirilmiş Small-scale Yönetimi</h4>
+                <p data-i18n="val_4_d">Net çıktılara dayalı götürü (lump sum) finansman modeli ve hafif bürokrasi; özellikle taban spor kulüpleri ve programa yeni katılan kurumlar için idealdir.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 6: CALL FOR PARTNERS & CONTACT BANNER
+       ======================================================================== -->
+  <section id="partner-call" style="padding-top: 20px;">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <div class="cta-banner-inner">
+          <div>
+            <div class="deadline-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span data-i18n="cta_deadline">2027 Erasmus+ Sport Çağrısı • Son Başvuru: 9 Mart 2027, 17:00 CET</span>
+            </div>
+
+            <h2 data-i18n="cta_title">Ortaklık Çağrısı: Konsorsiyumumuza Katılın</h2>
+            <p data-i18n="cta_desc">
+              Avrupa'daki üniversiteleri (Spor Bilimleri, Kariyer Merkezleri, Psikoloji/PDR) ve genç sporcularla çalışan taban spor kulüplerini/federasyonları DECENT-SPORT konsorsiyumunda yer almaya davet ediyoruz.
+            </p>
+
+            <div class="cta-buttons">
+              <button type="button" class="btn-primary" onclick="copyConceptSummary()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-i18n="cta_btn_copy">Konsept Özetini Kopyala</span>
+              </button>
+
+              <a id="contactEmailBtn" href="mailto:coordinator@university.edu.tr" class="btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span data-i18n="cta_btn_email">E-posta ile İletişime Geç</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Dynamic Coordinator Contact Card -->
+          <div class="contact-card">
+            <h4 data-i18n="contact_heading">Koordinatör İletişim Bilgileri</h4>
+            <div class="contact-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span id="cfgInstitution">Koordinatör Üniversite (Spor Bilimleri & PDR Ekibi)</span>
+            </div>
+            <div class="contact-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span id="cfgPerson">Proje Koordinatörü</span>
+            </div>
+            <div class="contact-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span id="cfgEmail">coordinator@university.edu.tr</span>
+            </div>
+            <div class="contact-row" style="margin-bottom:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span id="cfgLocation">Türkiye</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#FFFFFF;">DECENT-SPORT</strong> —
+        <span data-i18n="footer_note">Erasmus+ Sport Small-scale Partnerships Proje Önerisi Tanıtım Sayfası</span>
+      </div>
+      <div id="footerLinks">
+        <a id="cfgGithub" href="https://github.com/" target="_blank" rel="noopener noreferrer" style="color:#A7F3F5; text-decoration:underline;">GitHub Pages</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7CE8EC" stroke-width="2.4">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastMsg">Kopyalandı!</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: CONFIG, BILINGUAL I18N, INTERACTIONS & CLIPBOARD
+       ======================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * EASY CONFIGURATION — EDIT BEFORE UPLOADING TO GITHUB PAGES
+     * =========================================================================
+     */
+    const PROJECT_CONTACT = {
+      institutionTR: "Koordinatör Üniversite (Spor Bilimleri & PDR Çekirdek Ekibi)",
+      institutionEN: "Coordinator University (Sport Sciences & Career Counseling Team)",
+      contactPersonTR: "Proje Koordinatörü (Ad Soyad)",
+      contactPersonEN: "Project Coordinator (Full Name)",
+      email: "coordinator@university.edu.tr",
+      locationTR: "Türkiye",
+      locationEN: "Türkiye",
+      githubUrl: "https://github.com/"
+    };
+
+    /**
+     * =========================================================================
+     * BILINGUAL DICTIONARY (TR / EN)
+     * =========================================================================
+     */
+    const I18N = {
+      tr: {
+        doc_title: "DECENT-SPORT | Erasmus+ Sport Small-scale Partnerships",
+        nav_overview: "Genel Bakış",
+        nav_framework: "Kuramsal Çerçeve",
+        nav_wp: "İş Paketleri",
+        nav_consortium: "Konsorsiyum & Bütçe",
+        nav_call: "Ortaklık Çağrısı",
+        btn_print: "Yazdır / PDF",
+
+        hero_eyebrow: "Erasmus+ Sport • Small-scale Partnerships (Merkezi / Centralised)",
+        hero_subtitle: "Genç Sporcular ve Spor Bilimleri Öğrencileri İçin Gelecekteki İnsana Yakışır İş ve Kariyer İnşası Modeli",
+        hero_cta_partner: "Ortaklık Çağrısını İncele",
+        hero_cta_wp: "İş Paketlerini Gör",
+        stat_grant: "Götürü Hibe",
+        stat_duration_val: "12–18 Ay",
+        stat_duration: "Proje Süresi",
+        stat_countries_val: "3 Ülke",
+        stat_countries: "Konsorsiyum",
+        stat_age_val: "18–26 Yaş",
+        stat_age: "Birincil Hedef Kitle",
+        stat_wp: "İş Paketi",
+
+        ov_tag: "Genel Bakış & Öncelikler",
+        ov_title: "Sorun, Özgünlük ve AB Politika Uyumu",
+        ov_desc: "DECENT-SPORT, Avrupa spor sektöründeki güvencesiz istihdam ve kariyer geçişi kırılganlıklarına kanıta dayalı kariyer psikolojik danışmanlığı perspektifiyle yanıt verir.",
+        ov_prob_title: "Problem Tanımı ve Özgün Değer",
+        ov_prob_text: "Avrupa spor sektörü; güvencesiz çalışma (precarious work), sezonluk ve kayıt dışı sözleşmeler, kısa aktif sporculuk ömrü ve atletik kimlik ipoteklenmesi (athletic identity foreclosure) gibi yapısal risklerle karşı karşıyadır. Yalnızca CV hazırlama veya staj eşleştirmeye odaklanan klasik ikili kariyer projelerinden farklı olarak DECENT-SPORT, kanıta dayalı kariyer psikolojik danışmanlığı kuramlarını ve ölçülebilir psikometrik araçları doğrudan spor ekosistemine taşır.",
+        ov_gap_note: "Kanıtlanmış Boşluk: 2021–2025 Erasmus+ Sport ortaklık projelerinde \"insana yakışır iş\" veya \"kariyer inşası\" odaklı 0 proje fonlanmıştır.",
+        ov_target_title: "Hedef Kitleler",
+        ov_target_primary_lbl: "Birincil Hedef Kitle",
+        ov_target_primary_txt: "18–26 yaş arası üniversiteli sporcular, Spor Bilimleri / BESYO öğrencileri ve kariyerinin başındaki genç antrenörler.",
+        ov_target_secondary_lbl: "İkincil Hedef Kitle",
+        ov_target_secondary_txt: "Üniversite kariyer merkezleri, antrenörler, taban (grassroots) spor kulübü yöneticileri ve spor federasyonları.",
+        eu_p1_title: "Erasmus+ Spor Önceliği",
+        eu_p1_text: "Sporda ve spor yoluyla eğitimi teşvik etmek; özellikle beceri geliştirme ve genç sporcuların ikili kariyer (dual career) geçişlerini desteklemek.",
+        eu_p2_title: "Yatay Öncelik: Sosyal İçerme",
+        eu_p2_text: "Spor sektöründe kayıt dışı, sezonluk veya güvencesiz çalışma riski yüksek gençler ile kadın sporcular için fırsat eşitliğini güçlendirmek.",
+        eu_p3_title: "AB & BM Politika Sinerjisi",
+        eu_p3_text: "Avrupa Sosyal Haklar Sütunu (European Pillar of Social Rights) ve BM Sürdürülebilir Kalkınma Amaçları (SDG 8: İnsana Yakışır İş ve Ekonomik Büyüme) ile tam uyum.",
+
+        fw_tag: "Bilimsel Temel",
+        fw_title: "Kuramsal ve Bilimsel Çerçeve",
+        fw_desc: "Proje, uluslararası kariyer psikolojisi literatürünün iki çağdaş ve ampirik olarak doğrulanmış kuramını spor alanına entegre eder.",
+        fw_p1_meta: "Kuramsal Sütun 1 • Duffy, Blustein vd.",
+        fw_p1_title: "Çalışma Psikolojisi Kuramı (Psychology of Working Theory)",
+        fw_p1_desc: "Spor emek piyasasındaki ekonomik ve yapısal kısıtları merkeze alarak gençlerin sürdürülebilir ve adil çalışma koşullarına erişim algısını inceler.",
+        fw_p1_b1: "<strong>Gelecekteki İnsana Yakışır İş Algısı:</strong> Güvenli koşullar, adil gelir, sosyal güvence ve değer uyumu.",
+        fw_p1_b2: "<strong>Çalışma İradesi (Work Volition):</strong> Ekonomik ve sektörel engellere rağmen kariyer seçimi yapabilme kapasitesi.",
+        fw_p1_b3: "<strong>Yapısal Kısıtlarla Başa Çıkma:</strong> Spor sektöründeki güvencesiz ve sezonluk sözleşmelere karşı hak ve kariyer okuryazarlığı.",
+        fw_p2_meta: "Kuramsal Sütun 2 • Mark Savickas",
+        fw_p2_title: "Kariyer İnşası Kuramı (Career Construction Theory)",
+        fw_p2_desc: "Genç sporcuların aktif spordan iş yaşamına veya çok yönlü spor kariyerlerine geçişte psikolojik uyum kaynaklarını güçlendirir.",
+        fw_p2_b1: "<strong>Kariyer Uyumluluğu (4C):</strong> İlgi (Concern), Kontrol (Control), Merak (Curiosity) ve Güven (Confidence) boyutlarının geliştirilmesi.",
+        fw_p2_b2: "<strong>Atletik Kimlik İpoteklenmesini Kırma:</strong> Kendini yalnızca \"sporcu\" olarak tanımlamanın yarattığı geçiş krizlerini önleme.",
+        fw_p2_b3: "<strong>Aktarılabilir Spor Becerileri:</strong> Disiplin, takım liderliği ve stres yönetiminin sürdürülebilir mesleki becerilere dönüştürülmesi.",
+        fw_m1_title: "Ön-Test / Son-Test Pilot Desen",
+        fw_m1_desc: "3 ülkede nicel etki değerlendirmesi ile kanıta dayalı müdahale doğrulaması.",
+        fw_m2_title: "Açık Erişim Dijital Öz-Değerlendirme",
+        fw_m2_desc: "Anlık kariyer uyumluluğu ve insana yakışır iş profili sunan çok dilli web aracı.",
+        fw_m3_title: "Ülkeler Arası Karşılaştırmalı Veri",
+        fw_m3_desc: "Avrupa düzeyinde politika özeti ve ortak SSCI/Scopus akademik yayın potansiyeli.",
+
+        wp_tag: "Uygulama Mimarisi",
+        wp_title: "İş Paketleri (WP1–WP4)",
+        wp_desc: "Götürü (lump sum) hibe yapısına uygun, net çıktılara ve ölçülebilir göstergelere bağlı 4 iş paketi.",
+        wp_expand_all: "Tümünü Göster",
+        wp_collapse_all: "Sekmeli Görünüm",
+        wp1_short: "Yönetim & Kalite",
+        wp2_short: "İhtiyaç Analizi & Ölçme",
+        wp3_short: "Kariyer İnşası Programı",
+        wp4_short: "Pilot, Etki & Yaygınlaştırma",
+        wp_deliv_heading: "Temel Çıktılar (Deliverables)",
+        wp_lead_coord: "Lider: Koordinatör (TR – Üniversite)",
+        wp_lead_coord_p1: "Lider: Koordinatör + Tüm Ortaklar",
+        wp_lead_coord_all: "Lider: Koordinatör + Ortak Yerelleştirme",
+        wp_lead_all: "Lider: Tüm Ortaklar (Eş Zamanlı Pilot)",
+
+        wp1_title: "Proje Yönetimi, Kalite Güvencesi ve Koordinasyon",
+        wp1_a1: "Proje yönetim el kitabı, risk yönetimi ve kalite güvencesi rubriklerinin oluşturulması.",
+        wp1_a2: "Aylık düzenli çevrimiçi koordinasyon toplantıları ve ortaklık içi iletişim takibi.",
+        wp1_a3: "2 yüz yüze ulusötesi toplantı: Başlangıç Toplantısı (Türkiye) ve Kapanış/Değerlendirme Toplantısı (Ortak Ülke).",
+        wp1_a4: "Götürü (lump sum) hibe kurallarına uygun kanıt belgelerinin derlenmesi ve nihai raporlama.",
+        wp1_d1: "Proje Yönetim ve Kalite Güvencesi El Kitabı",
+        wp1_d2: "2 Ulusötesi Toplantı Raporu ve Katılım Kanıtları",
+        wp1_d3: "İç Değerlendirme ve Nihai EACEA Raporu",
+
+        wp2_title: "İhtiyaç Analizi ve Ölçme Çerçevesi",
+        wp2_a1: "Çok dilli nicel tarama: Gelecekteki İnsana Yakışır İş, Çalışma İradesi, Kariyer Uyumluluğu ve Atletik Kimlik ölçekleri (ülke başına 50–80 katılımcı).",
+        wp2_a2: "Her ortak ülkede 5–6 antrenör ve spor kulübü yöneticisiyle odak grup görüşmeleri.",
+        wp2_a3: "Genç sporculara anlık profil geri bildirimi sunan hafif, çok dilli web tabanlı öz-değerlendirme aracının geliştirilmesi.",
+        wp2_d1: "Karşılaştırmalı Avrupa İhtiyaç Analizi Raporu",
+        wp2_d2: "DECENT-SPORT Çok Dilli Dijital Öz-Değerlendirme Web Aracı",
+
+        wp3_title: "DECENT-SPORT Kariyer İnşası Müdahale Programı",
+        wp3_a1: "Yapılandırılmış 6 oturumluk Kariyer İnşası Grup Müdahale ve Mentorluk El Kitabının yazımı.",
+        wp3_a2: "Üniversite kariyer danışmanları ve antrenörler için kısa Uygulayıcı Rehberi geliştirilmesi.",
+        wp3_a3: "Her ortak ülkeden 1–2 yerel vaka örneği / iyi uygulama eklenmesi ve tüm materyallerin ortak dillere çevrilmesi.",
+        wp3_d1: "6 Oturumluk Kariyer İnşası ve Mentorluk El Kitabı (TR, EN + Ortak Diller)",
+        wp3_d2: "Antrenörler ve Kariyer Danışmanları İçin Uygulayıcı Rehberi",
+        curr_heading: "6 Oturumluk Müdahale Müfredatı Önizlemesi",
+        sess_1_num: "Oturum 01",
+        sess_1_title: "Atletik Kimliği Genişletme",
+        sess_1_desc: "Sporcu kimliğinin ötesinde çok yönlü benlik keşfi ve kimlik ipoteklenmesini kırma.",
+        sess_2_num: "Oturum 02",
+        sess_2_title: "Aktarılabilir Spor Becerilerini Keşfetme",
+        sess_2_desc: "Sahada kazanılan liderlik, dayanıklılık ve takım becerilerinin iş yaşamına haritalanması.",
+        sess_3_num: "Oturum 03",
+        sess_3_title: "Spor Sektöründe İnsana Yakışır İş ve Haklar",
+        sess_3_desc: "Güvencesiz çalışma riskleri, adil sözleşme okuryazarlığı ve SDG 8 perspektifi.",
+        sess_4_num: "Oturum 04",
+        sess_4_title: "Çalışma İradesi ve Engellerle Başa Çıkma",
+        sess_4_desc: "Ekonomik ve yapısal engellere karşı öz-yeterlik, destek ağları ve stratejik karar alma.",
+        sess_5_num: "Oturum 05",
+        sess_5_title: "Kariyer Uyumluluğu – 4C",
+        sess_5_desc: "İlgi, Kontrol, Merak ve Güven kaynaklarını aktif kariyer geçişi senaryolarıyla güçlendirme.",
+        sess_6_num: "Oturum 06",
+        sess_6_title: "Hibrit/Dijital Spor Kariyer Yolları ve Eylem Planı",
+        sess_6_desc: "Yeni nesil spor/dijital kariyer fırsatları ve kişiselleştirilmiş 12 aylık kariyer eylem planı.",
+
+        wp4_title: "Pilot Uygulama, Etki Değerlendirme ve Yaygınlaştırma",
+        wp4_a1: "Her ortak ülkede 15–20 genç sporcu veya spor bilimleri öğrencisiyle 6 oturumluk pilot grup uygulaması (ön-test / son-test).",
+        wp4_a2: "Ortak SSCI/Scopus akademik yayına temel oluşturacak ampirik Pilot Etki Değerlendirme Raporu.",
+        wp4_a3: "Her ülkede en az 25–30 paydaşın katıldığı yerel yaygınlaştırma çalıştayları ve dijital kampanyalar.",
+        wp4_d1: "3 Ülkeli Pilot Etki Değerlendirme Raporu",
+        wp4_d2: "Sporda İnsana Yakışır İstihdam ve İkili Kariyer Politika Özeti",
+        wp4_d3: "3 Yerel Yaygınlaştırma Çalıştayı (75–90+ toplam katılımcı)",
+
+        con_tag: "Ortaklık & Finansman",
+        con_title: "Konsorsiyum Yapısı ve 60.000 € Bütçe Dağılımı",
+        con_desc: "Akademik derinlik ile saha gerçekliğini dengeleyen 3 ülkeli, sade ve yüksek etkili Small-scale konsorsiyum modeli.",
+        svg_lump_sum: "Götürü Hibe",
+        budget_vis_title: "Götürü (Lump Sum) Hibe Paylaşım Önerisi",
+        budget_vis_desc: "Koordinatör teknik, istatistiksel ve dijital geliştirme yükünü üstlenirken; ortaklar yerel veri toplama, yerelleştirme, pilot uygulama ve yaygınlaştırma için dengeli bütçe payı alır.",
+        leg_coord: "Koordinatör (TR): 24.000–26.000 €",
+        leg_p1: "Ortak 1 (AB Üniversite): 17.000–18.000 €",
+        leg_p2: "Ortak 2 (AB Spor Kulübü/STK): 17.000–18.000 €",
+        role_c_title: "Koordinatör (TR – Üniversite)",
+        role_c_desc: "Proje yönetimi, bilimsel metodoloji, anket tasarımı ve istatistiksel analiz, 6 oturumluk el kitabının ana yazımı, dijital öz-değerlendirme aracının geliştirilmesi ve nihai raporlama.",
+        role_p1_title: "Ortak 1 (AB – Üniversite / Enstitü)",
+        role_p1_desc: "Akademik kalite kontrolü, ulusal anket ve odak grup uygulaması, üniversiteli sporcular ve spor bilimleri öğrencileriyle pilot uygulama, karşılaştırmalı rapor ve politika özetine katkı.",
+        role_p2_title: "Ortak 2 (AB – Spor Kulübü / STK)",
+        role_p2_desc: "Taban sporları uygulanabilirlik kontrolü, 18–26 yaş kulüp sporcularına doğrudan erişim, yerel vaka örnekleri, pilot uygulamanın yürütülmesi ve yerel yaygınlaştırma çalıştayı.",
+
+        exp_tag: "Şeffaf İş Bölümü",
+        exp_title: "Ortaklardan Beklentilerimiz ve Sunduğumuz Değer",
+        exp_desc: "Potansiyel ortakların karar verme sürecini kolaylaştıran net görev tanımları ve somut kurumsal kazanımlar.",
+        exp_left_title: "Ortaklardan Beklentilerimiz",
+        exp_1_t: "Hazırlık (Başvuru Öncesi)",
+        exp_1_d: "9 haneli PIC numarası, güncel PIF formu, 1–2 paragraflık yerel ihtiyaç notu ile görev ve bütçe payı onayı.",
+        exp_2_t: "Veri Toplama (WP2)",
+        exp_2_d: "Kısa anketin yerel dile uyarlanması, 50–80 genç sporcu/öğrenciden veri toplanması ve 5–6 antrenör/yönetici ile 1 odak grup görüşmesi (kısa İngilizce özet).",
+        exp_3_t: "İçerik ve Yerelleştirme (WP3)",
+        exp_3_d: "El kitabına 1–2 yerel vaka örneği/iyi uygulama eklenmesi; 6 oturumluk el kitabı ve web öz-değerlendirme aracının yerel dile çevrilmesi.",
+        exp_4_t: "Pilot ve Yaygınlaştırma (WP4)",
+        exp_4_d: "15–20 gençle 6 oturumluk pilot uygulama (ön/son-test), 25–30 katılımcılı 1 yerel yaygınlaştırma etkinliği ve web/sosyal medya duyuruları.",
+        exp_5_t: "Yönetim ve Kanıt Belgeleri",
+        exp_5_d: "Aylık çevrimiçi toplantılara ve 2 yüz yüze ulusötesi toplantıya (1–2 temsilci) katılım; imzalı katılım listeleri, fotoğraf ve kısa faaliyet raporlarının zamanında teslimi.",
+
+        exp_right_title: "Ortaklara Sunduğumuz Değer",
+        val_1_t: "Düşük Teknik ve Akademik Yük",
+        val_1_d: "Psikometrik ölçme araçları, istatistiksel veri analizi ve web tabanlı öz-değerlendirme portalı tamamen Koordinatör tarafından geliştirilir.",
+        val_2_t: "Hazır Çok Dilli Kariyer Paketi",
+        val_2_d: "Her ortak kurum, proje sonunda kendi dilinde ücretsiz ve kalıcı olarak kullanabileceği kanıta dayalı bir Sporcu Kariyer Rehberliği Paketi kazanır.",
+        val_3_t: "Ortak Uluslararası Yayın (SSCI/Scopus)",
+        val_3_d: "Akademik ortaklar için 3 ülkeli karşılaştırmalı ampirik veri setinden ortak uluslararası makale üretme ve yüksek görünürlük fırsatı.",
+        val_4_t: "Sadeleştirilmiş Small-scale Yönetimi",
+        val_4_d: "Net çıktılara dayalı götürü (lump sum) finansman modeli ve hafif bürokrasi; özellikle taban spor kulüpleri ve programa yeni katılan kurumlar için idealdir.",
+
+        cta_deadline: "2027 Erasmus+ Sport Çağrısı • Son Başvuru: 9 Mart 2027, 17:00 CET",
+        cta_title: "Ortaklık Çağrısı: Konsorsiyumumuza Katılın",
+        cta_desc: "Avrupa'daki üniversiteleri (Spor Bilimleri, Kariyer Merkezleri, Psikoloji/PDR) ve genç sporcularla çalışan taban spor kulüplerini/federasyonları DECENT-SPORT konsorsiyumunda yer almaya davet ediyoruz.",
+        cta_btn_copy: "Konsept Özetini Kopyala",
+        cta_btn_email: "E-posta ile İletişime Geç",
+        contact_heading: "Koordinatör İletişim Bilgileri",
+        footer_note: "Erasmus+ Sport Small-scale Partnerships Proje Önerisi Tanıtım Sayfası",
+        toast_copied: "Konsept özeti panoya kopyalandı!"
+      },
+
+      en: {
+        doc_title: "DECENT-SPORT | Erasmus+ Sport Small-scale Partnerships",
+        nav_overview: "Overview",
+        nav_framework: "Framework",
+        nav_wp: "Work Packages",
+        nav_consortium: "Consortium & Budget",
+        nav_call: "Partner Call",
+        btn_print: "Print / PDF",
+
+        hero_eyebrow: "Erasmus+ Sport • Small-scale Partnerships (Centralised)",
+        hero_subtitle: "Fostering Future Decent Work and Career Construction among Young Athletes and Sport Science Students",
+        hero_cta_partner: "Explore Partner Call",
+        hero_cta_wp: "View Work Packages",
+        stat_grant: "Lump Sum Grant",
+        stat_duration_val: "12–18 Months",
+        stat_duration: "Duration",
+        stat_countries_val: "3 Countries",
+        stat_countries: "Consortium",
+        stat_age_val: "18–26 Age",
+        stat_age: "Primary Target",
+        stat_wp: "Work Packages",
+
+        ov_tag: "Overview & Priorities",
+        ov_title: "Problem, Originality & EU Policy Alignment",
+        ov_desc: "DECENT-SPORT addresses precarious employment and career transition vulnerabilities in the European sport sector through evidence-based career counseling psychology.",
+        ov_prob_title: "Problem Statement & Originality",
+        ov_prob_text: "The European sport sector faces high rates of precarious work, seasonal and informal contracts, short athletic career spans, and athletic identity foreclosure. Unlike conventional dual-career projects focused merely on CV writing or job placement, DECENT-SPORT brings evidence-based career counseling psychology and measurable psychometric tools directly into the sport ecosystem.",
+        ov_gap_note: "Documented Gap: 0 funded projects in 2021–2025 Erasmus+ Sport collaborative partnerships directly address decent work or career construction.",
+        ov_target_title: "Target Groups",
+        ov_target_primary_lbl: "Primary Target Group",
+        ov_target_primary_txt: "18–26 year-old university athletes, Sport Sciences students, and early-career young coaches.",
+        ov_target_secondary_lbl: "Secondary Target Group",
+        ov_target_secondary_txt: "University career centers, coaches, grassroots sport club managers, and sport federations.",
+        eu_p1_title: "Erasmus+ Sport Priority",
+        eu_p1_text: "Promoting education in and through sport, with a specific focus on skills development and supporting dual careers of young athletes.",
+        eu_p2_title: "Horizontal Priority: Social Inclusion",
+        eu_p2_text: "Strengthening equal opportunities for young people and female athletes facing informal, seasonal, or precarious work risks in sport.",
+        eu_p3_title: "EU & UN Policy Synergy",
+        eu_p3_text: "Directly aligned with the European Pillar of Social Rights and UN Sustainable Development Goal 8 (SDG 8: Decent Work and Economic Growth).",
+
+        fw_tag: "Scientific Foundation",
+        fw_title: "Theoretical & Scientific Framework",
+        fw_desc: "The project integrates two contemporary, empirically validated career psychology theories into the European sport context.",
+        fw_p1_meta: "Theoretical Pillar 1 • Duffy, Blustein et al.",
+        fw_p1_title: "Psychology of Working Theory (PWT)",
+        fw_p1_desc: "Centers on structural and economic constraints in the sport labor market to examine youth perceptions of accessing fair and sustainable work.",
+        fw_p1_b1: "<strong>Future Decent Work Perception:</strong> Safe working conditions, adequate compensation, social protection, and value alignment.",
+        fw_p1_b2: "<strong>Work Volition:</strong> The perceived capacity to make occupational choices despite economic and sectoral barriers.",
+        fw_p1_b3: "<strong>Navigating Structural Constraints:</strong> Building labor rights and contract literacy against precarious and seasonal sport employment.",
+        fw_p2_meta: "Theoretical Pillar 2 • Mark Savickas",
+        fw_p2_title: "Career Construction Theory (CCT)",
+        fw_p2_desc: "Strengthens psychosocial adaptability resources as young athletes transition from active sport into sustainable or hybrid careers.",
+        fw_p2_b1: "<strong>Career Adaptability (4Cs):</strong> Developing Concern, Control, Curiosity, and Confidence for proactive career management.",
+        fw_p2_b2: "<strong>Breaking Athletic Identity Foreclosure:</strong> Preventing transition crises caused by exclusively identifying as an athlete.",
+        fw_p2_b3: "<strong>Transferable Sport Skills:</strong> Translating discipline, team leadership, and stress resilience into sustainable vocational competencies.",
+        fw_m1_title: "Pre-test / Post-test Pilot Design",
+        fw_m1_desc: "Empirical impact validation across 3 countries using standardized psychometric measures.",
+        fw_m2_title: "Open-Access Digital Self-Assessment",
+        fw_m2_desc: "Multilingual web tool providing instant feedback on career adaptability and future decent work.",
+        fw_m3_title: "Cross-National Comparative Evidence",
+        fw_m3_desc: "European-level policy brief and strong potential for joint SSCI/Scopus academic publications.",
+
+        wp_tag: "Implementation Architecture",
+        wp_title: "Work Packages (WP1–WP4)",
+        wp_desc: "Four streamlined work packages tailored to the lump-sum funding model with clear deliverables and measurable indicators.",
+        wp_expand_all: "Expand All",
+        wp_collapse_all: "Tabbed View",
+        wp1_short: "Management & Quality",
+        wp2_short: "Needs Analysis & Assessment",
+        wp3_short: "Career Construction Program",
+        wp4_short: "Pilot, Impact & Dissemination",
+        wp_deliv_heading: "Key Deliverables",
+        wp_lead_coord: "Lead: Coordinator (TR – University)",
+        wp_lead_coord_p1: "Lead: Coordinator + All Partners",
+        wp_lead_coord_all: "Lead: Coordinator + Partner Localization",
+        wp_lead_all: "Lead: All Partners (Simultaneous Pilot)",
+
+        wp1_title: "Project Management, Quality Assurance & Coordination",
+        wp1_a1: "Development of the management handbook, risk plan, and quality assurance rubrics.",
+        wp1_a2: "Monthly online coordination meetings and continuous consortium monitoring.",
+        wp1_a3: "2 face-to-face transnational meetings: Kick-off Meeting (Türkiye) and Final/Evaluation Meeting (Partner Country).",
+        wp1_a4: "Collection of lump-sum evidence documents and final EACEA reporting.",
+        wp1_d1: "Project Management & Quality Assurance Handbook",
+        wp1_d2: "2 Transnational Meeting Reports & Attendance Evidence",
+        wp1_d3: "Internal Evaluation & Final EACEA Report",
+
+        wp2_title: "Needs Analysis & Assessment Framework",
+        wp2_a1: "Multilingual quantitative survey (Future Decent Work, Work Volition, Career Adaptability, Athletic Identity; 50–80 participants per country).",
+        wp2_a2: "Focus groups with 5–6 coaches and sport club managers in each partner country.",
+        wp2_a3: "Development of a lightweight, multilingual DECENT-SPORT Digital Self-Assessment Web Tool offering instant profile feedback.",
+        wp2_d1: "Comparative European Needs Analysis Report",
+        wp2_d2: "Lightweight Multilingual DECENT-SPORT Digital Self-Assessment Web Tool",
+
+        wp3_title: "DECENT-SPORT Career Construction Intervention Program",
+        wp3_a1: "Authoring the structured 6-session Career Construction Group Intervention & Mentoring Handbook.",
+        wp3_a2: "Developing a concise Practitioner Guide for university career counselors and coaches.",
+        wp3_a3: "Integrating 1–2 national case studies / good practices per partner and translating all materials into partner languages.",
+        wp3_d1: "6-Session Career Construction & Mentoring Handbook (TR, EN + Partner Languages)",
+        wp3_d2: "Practitioner Guide for Career Counselors & Coaches",
+        curr_heading: "6-Session Intervention Curriculum Preview",
+        sess_1_num: "Session 01",
+        sess_1_title: "Expanding Athletic Identity",
+        sess_1_desc: "Exploring multidimensional self-concepts beyond sport and breaking athletic identity foreclosure.",
+        sess_2_num: "Session 02",
+        sess_2_title: "Mapping Transferable Sport Skills",
+        sess_2_desc: "Translating on-field leadership, resilience, and teamwork into labor market competencies.",
+        sess_3_num: "Session 03",
+        sess_3_title: "Decent Work & Labor Rights in Sport",
+        sess_3_desc: "Understanding precarious work risks, fair contract literacy, and the UN SDG 8 framework.",
+        sess_4_num: "Session 04",
+        sess_4_title: "Work Volition & Overcoming Barriers",
+        sess_4_desc: "Building self-efficacy, support networks, and strategic decision-making under structural constraints.",
+        sess_5_num: "Session 05",
+        sess_5_title: "Career Adaptability – 4Cs",
+        sess_5_desc: "Strengthening Concern, Control, Curiosity, and Confidence through active transition scenarios.",
+        sess_6_num: "Session 06",
+        sess_6_title: "Hybrid/Digital Sport Careers & Action Plan",
+        sess_6_desc: "Exploring emerging hybrid/digital sport career pathways and crafting a 12-month action plan.",
+
+        wp4_title: "Pilot Implementation, Impact Evaluation & Dissemination",
+        wp4_a1: "6-session pilot group delivery with 15–20 young athletes/students per country (pre-test / post-test).",
+        wp4_a2: "Empirical Pilot Impact Evaluation Report forming the basis for joint SSCI/Scopus publications.",
+        wp4_a3: "Local dissemination workshops (25–30 stakeholders per country) and digital outreach campaigns.",
+        wp4_d1: "3-Country Pilot Impact Evaluation Report",
+        wp4_d2: "Policy Brief on Decent Work & Dual Careers in Sport",
+        wp4_d3: "3 Local Dissemination Workshops (75–90+ total participants)",
+
+        con_tag: "Partnership & Funding",
+        con_title: "Consortium Structure & 60.000 € Budget Allocation",
+        con_desc: "A balanced 3-country Small-scale consortium combining academic rigor with grassroots sport reach.",
+        svg_lump_sum: "Lump Sum",
+        budget_vis_title: "Proposed Lump Sum Grant Allocation",
+        budget_vis_desc: "The Coordinator carries the technical, statistical, and digital development workload, while partners receive a balanced share for local data collection, localization, piloting, and dissemination.",
+        leg_coord: "Coordinator (TR): 24.000–26.000 €",
+        leg_p1: "Partner 1 (EU University): 17.000–18.000 €",
+        leg_p2: "Partner 2 (EU Sport Club/NGO): 17.000–18.000 €",
+        role_c_title: "Coordinator (TR – University)",
+        role_c_desc: "Project management, scientific methodology, survey design & statistical analysis, core writing of the 6-session handbook, digital self-assessment tool development, and final reporting.",
+        role_p1_title: "Partner 1 (EU – University / Institute)",
+        role_p1_desc: "Academic quality review, national survey & focus group, pilot implementation with university athletes/sport science students, and contribution to the comparative report & policy brief.",
+        role_p2_title: "Partner 2 (EU – Sport Club / Grassroots NGO)",
+        role_p2_desc: "Grassroots feasibility review, direct access to 18–26 club athletes, national case studies, pilot delivery, and hosting a local dissemination workshop & sport network outreach.",
+
+        exp_tag: "Transparent Division of Roles",
+        exp_title: "What We Expect from Partners & Why Partner With Us",
+        exp_desc: "Clear, realistic expectations paired with tangible institutional benefits for both academic and grassroots partners.",
+        exp_left_title: "What We Expect from Partners",
+        exp_1_t: "Pre-Application Preparation",
+        exp_1_d: "Provide 9-digit PIC number, updated PIF form, a 1–2 paragraph local needs note, and confirmation of roles & budget share.",
+        exp_2_t: "Data Collection (WP2)",
+        exp_2_d: "Adapt the short survey to local language, collect 50–80 responses from young athletes/students, and run 1 focus group (5–6 coaches/managers) with a brief English summary.",
+        exp_3_t: "Content & Localization (WP3)",
+        exp_3_d: "Add 1–2 local case studies/good practices to the handbook; translate/adapt the 6-session handbook and web self-assessment tool.",
+        exp_4_t: "Pilot & Dissemination (WP4)",
+        exp_4_d: "Deliver the 6-session pilot to 15–20 youth (with pre/post-test), host 1 local dissemination workshop (25–30 participants), and promote outputs via website/social media.",
+        exp_5_t: "Management & Evidence",
+        exp_5_d: "Join monthly online coordination meetings & 2 transnational face-to-face meetings (1–2 reps); submit timely lump-sum evidence (signed attendance lists, photos, feedback forms, brief activity reports).",
+
+        exp_right_title: "Why Partner With Us?",
+        val_1_t: "Low Technical & Academic Burden",
+        val_1_d: "Psychometric tools, statistical analysis, and the web self-assessment portal are fully built and managed by the Coordinator.",
+        val_2_t: "Ready-to-Use Multilingual Career Kit",
+        val_2_d: "Each partner gains a free, evidence-based Athlete Career Guidance Package localized in their own language for long-term institutional use.",
+        val_3_t: "Joint International Publication (SSCI/Scopus)",
+        val_3_d: "Opportunity for academic partners to co-author high-impact SSCI/Scopus articles from the 3-country empirical dataset.",
+        val_4_t: "Simplified Small-scale Administration",
+        val_4_d: "Lump-sum funding model with clear deliverables and low administrative overhead, welcoming grassroots clubs and newcomers to Erasmus+.",
+
+        cta_deadline: "2027 Erasmus+ Sport Call • Deadline: 9 March 2027, 17:00 CET",
+        cta_title: "Call for Partners: Join Our Consortium",
+        cta_desc: "We invite EU Universities (Sport Sciences, Career Centers, Psychology) and Grassroots Sport Clubs / Federations to join the DECENT-SPORT consortium.",
+        cta_btn_copy: "Copy Concept Summary",
+        cta_btn_email: "Contact via Email",
+        contact_heading: "Coordinator Contact Details",
+        footer_note: "Erasmus+ Sport Small-scale Partnerships Project Proposal Showcase",
+        toast_copied: "Concept summary copied to clipboard!"
+      }
+    };
+
+    let currentLang = 'tr';
+    let isAllWPExpanded = false;
+
+    /**
+     * Apply Contact Configuration to DOM
+     */
+    function applyContactConfig() {
+      const isTR = currentLang === 'tr';
+      document.getElementById('cfgInstitution').textContent = isTR ? PROJECT_CONTACT.institutionTR : PROJECT_CONTACT.institutionEN;
+      document.getElementById('cfgPerson').textContent = isTR ? PROJECT_CONTACT.contactPersonTR : PROJECT_CONTACT.contactPersonEN;
+      document.getElementById('cfgEmail').textContent = PROJECT_CONTACT.email;
+      document.getElementById('cfgLocation').textContent = isTR ? PROJECT_CONTACT.locationTR : PROJECT_CONTACT.locationEN;
+      document.getElementById('contactEmailBtn').href = `mailto:${PROJECT_CONTACT.email}?subject=${encodeURIComponent('DECENT-SPORT Erasmus+ Sport Partnership Inquiry')}`;
+      document.getElementById('cfgGithub').href = PROJECT_CONTACT.githubUrl;
+    }
+
+    /**
+     * Instant Language Switcher
+     */
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      try {
+        localStorage.setItem('decent_sport_lang', lang);
+      } catch (e) {}
+
+      document.documentElement.lang = lang;
+      document.title = I18N[lang].doc_title;
+
+      // Update toggle buttons
+      document.getElementById('btn-lang-tr').classList.toggle('active', lang === 'tr');
+      document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+
+      // Update all data-i18n elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key] !== undefined) {
+          if (I18N[lang][key].includes('<strong>')) {
+            el.innerHTML = I18N[lang][key];
+          } else {
+            el.textContent = I18N[lang][key];
+          }
+        }
+      });
+
+      // Update Expand All button text based on state
+      const expandSpan = document.querySelector('#btnExpandAllWP span');
+      if (expandSpan) {
+        expandSpan.textContent = isAllWPExpanded ? I18N[lang].wp_collapse_all : I18N[lang].wp_expand_all;
+      }
+
+      applyContactConfig();
+    }
+
+    /**
+     * Work Package Interactive Selector
+     */
+    function selectWP(wpNum) {
+      if (isAllWPExpanded) {
+        toggleExpandAllWP();
+      }
+      document.querySelectorAll('.wp-step-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.wp) === wpNum);
+      });
+      document.querySelectorAll('.wp-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      const target = document.getElementById(`wp-panel-${wpNum}`);
+      if (target) target.classList.add('active');
+    }
+
+    function toggleExpandAllWP() {
+      isAllWPExpanded = !isAllWPExpanded;
+      const panels = document.getElementById('wpPanels');
+      const btn = document.getElementById('btnExpandAllWP');
+      panels.classList.toggle('show-all', isAllWPExpanded);
+      btn.classList.toggle('active', isAllWPExpanded);
+      const span = btn.querySelector('span');
+      if (span) {
+        span.textContent = isAllWPExpanded ? I18N[currentLang].wp_collapse_all : I18N[currentLang].wp_expand_all;
+      }
+    }
+
+    /**
+     * Mobile Menu Controls
+     */
+    function toggleMobileMenu() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileDrawer').classList.remove('open');
+    }
+
+    /**
+     * Copy Ready-to-Paste Concept Summary (in active language)
+     */
+    function copyConceptSummary() {
+      const textTR = `DECENT-SPORT — Erasmus+ Sport Small-scale Partnerships (60.000 € | 12–18 Ay | 3 Ülke)
+Başlık: Genç Sporcular ve Spor Bilimleri Öğrencileri İçin Gelecekteki İnsana Yakışır İş ve Kariyer İnşası Modeli
+Hedef Kitle: 18–26 yaş arası üniversiteli sporcular, Spor Bilimleri öğrencileri ve genç antrenörler.
+Özgünlük: Çalışma Psikolojisi Kuramı (Gelecekteki İnsana Yakışır İş, Çalışma İradesi) ve Kariyer İnşası Kuramı (4C Kariyer Uyumluluğu, Atletik Kimlik) temelli 6 oturumluk müdahale programı ve çok dilli dijital öz-değerlendirme aracı.
+Aranan Ortaklar (2027 Çağrısı — Son Tarih: 9 Mart 2027):
+- 1 AB Üniversitesi / Enstitüsü (17.000–18.000 €)
+- 1 AB Taban Spor Kulübü / STK (17.000–18.000 €)
+İletişim: ${PROJECT_CONTACT.email}`;
+
+      const textEN = `DECENT-SPORT — Erasmus+ Sport Small-scale Partnerships (60,000 € | 12–18 Months | 3 Countries)
+Title: Fostering Future Decent Work and Career Construction among Young Athletes and Sport Science Students
+Target Group: 18–26 year-old university athletes, Sport Sciences students, and early-career young coaches.
+Originality: Evidence-based 6-session career construction intervention & multilingual digital self-assessment tool grounded in Psychology of Working Theory (Future Decent Work, Work Volition) and Career Construction Theory (4Cs Career Adaptability, Athletic Identity).
+Partners Sought (2027 Call — Deadline: 9 March 2027):
+- 1 EU University / Institute (17,000–18,000 €)
+- 1 EU Grassroots Sport Club / NGO (17,000–18,000 €)
+Contact: ${PROJECT_CONTACT.email}`;
+
+      const payload = currentLang === 'tr' ? textTR : textEN;
+
+      // Reliable clipboard copy using textarea + execCommand for full compatibility
+      const tempArea = document.createElement('textarea');
+      tempArea.value = payload;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(I18N[currentLang].toast_copied);
+      } catch (err) {
+        showToast(I18N[currentLang].toast_copied);
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    /**
+     * Toast Notification Helper
+     */
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    /**
+     * Scroll Effects & Initialization
+     */
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 12);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load saved language or default to Turkish
+      let savedLang = 'tr';
+      try {
+        const stored = localStorage.getItem('decent_sport_lang');
+        if (stored === 'tr' || stored === 'en') savedLang = stored;
+      } catch (e) {}
+      setLanguage(savedLang);
+
+      // Subtle Scroll Reveal Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
